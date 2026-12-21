@@ -1,0 +1,66 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, nav, SOON } from "../data/site";
+---
+<header class="site-header" data-tone="day">
+  <span class="site-header__layer site-header__layer--day" aria-hidden="true"></span>
+  <span class="site-header__layer site-header__layer--night" aria-hidden="true"></span>
+  <div class="container site-header__row">
+    <a class="logo" href="#top">
+      <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}images/logo-original.webp`} alt="Feast Every Day" width="428" height="80" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи головної" data-rec="R-104">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="lang" aria-label="Мова сайту" role="group">
+      <span class="lang__current" aria-current="true">УКР</span>
+      <FutureLink note={SOON} class="lang__ru">RU</FutureLink>
+    </div>
+
+    <a class="site-header__phone" href={contacts.phoneHref} data-rec="R-103,G-R001,M-R003">{contacts.phoneText}</a>
+    <a class="btn btn--call site-header__call" href={contacts.phoneHref} data-rec="R-103">
+      <Icon name="phone" size={18} />
+      <span>Подзвонити</span>
+    </a>
+
+    <a class="icon-btn site-header__phone-icon" href={contacts.phoneHref} data-rec="R-103,R-106">
+      <Icon name="phone" size={22} />
+      <span class="visually-hidden">Подзвонити {contacts.phoneText}</span>
+    </a>
+
+    <details class="menu" data-rec="R-104,R-106">
+      <summary class="menu__toggle">Меню</summary>
+      <div class="menu__panel">
+        <ul class="menu__list">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+        <div class="menu__actions">
+          <a class="btn btn--call" href={contacts.phoneHref}>
+            <Icon name="phone" size={18} />
+            <span>Подзвонити</span>
+          </a>
+          <a class="btn btn--ghost" href={contacts.instagram} rel="noopener" target="_blank">
+            <Icon name="instagram" size={18} />
+            <span>Instagram</span>
+          </a>
+        </div>
+        <ul class="menu__more">
+          <li><FutureLink note={SOON}>Блог</FutureLink></li>
+          <li><FutureLink note={SOON}>Магазин</FutureLink></li>
+          <li><span aria-current="true">УКР</span></li>
+          <li><FutureLink note={SOON}>RU</FutureLink></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  /* Labels of header controls never wrap. */
+  .icon-btn, .btn { white-space: nowrap; }
+</style>

@@ -1,0 +1,248 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/site.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import FutureLink from "../components/FutureLink.astro";
+import { contacts, evening, prices, pricesOnRequest, SOON, NBSP } from "../data/site";
+import { faq } from "../data/faq";
+
+const title = "Організація свят під ключ у Києві — Feast Every Day";
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Feast Every Day",
+  description: "Організація свят під ключ у Києві: весілля, корпоративи, дитячі свята, дні народження та ювілеї; підбір ведучих, фотографів, відеографів.",
+  telephone: "+380671196382",
+  email: "feast.every.day@gmail.com",
+  address: { "@type": "PostalAddress", streetAddress: "Берестейський проспект, 1", addressLocality: "Київ", postalCode: "03057", addressCountry: "UA" },
+  areaServed: "Київ",
+  sameAs: [contacts.instagram, contacts.youtube],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\u00A0/g, " ") } })),
+};
+const description =
+  "Весілля, корпоративи, дитячі свята та ювілеї під ключ: концепція, локація, підрядники, координація. Ведучі, фотографи, відеографи — орієнтовні ціни. Тел. +38 067 119 63 82";
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}fonts/bona-nova-cyrillic-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#DCE8F0" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+
+  <SiteHeader slot="header" />
+
+  <Section id="top" rec="R-101,R-102,G-R002,R-301,R-302" class="field field--sky hero" data-tone="day">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__title">
+          <span>Свята під ключ у Києві —</span>
+          <span>від першого дзвінка до останнього танцю</span>
+        </h1>
+        <p class="hero__lead hero-in" style="--i:1">
+          Весілля, корпоративи, дитячі свята, дні народження та ювілеї. Беремо на себе концепцію, локацію, команду підрядників і координацію.
+        </p>
+        <div class="hero__actions hero-in" style="--i:2">
+          <a class="btn btn--call btn--wide" href={contacts.phoneHref} data-rec="R-103">
+            <Icon name="phone" size={20} />
+            <span style="white-space:nowrap">Подзвонити <span class="btn__num">{contacts.phoneText}</span></span>
+          </a>
+          <a class="btn btn--ghost" href={contacts.instagram} rel="noopener" target="_blank">
+            <Icon name="instagram" size={20} />
+            <span>Instagram</span>
+          </a>
+        </div>
+        <p class="hero__fork hero-in" style="--i:3">
+          <a class="text-link" href="#pidriadnyky" data-rec="R-101,R-105">Потрібен лише підрядник</a>
+          <span class="hero__fork-note">ведучий, фотограф чи відеограф з орієнтиром ціни</span>
+        </p>
+      </div>
+
+      <nav class="strip" aria-label="Стрічка вечора: розділи сторінки">
+        <ul>
+          {evening.map((s) => (
+            <li class={`strip__band strip__band--${s.tone}`}>
+              <a href={s.href}><span>{s.label}</span></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </Section>
+
+  <Section id="formaty" rec="R-111" class="field field--sky formaty" data-tone="day" aria-labelledby="formaty-h">
+    <div class="container">
+      <h2 id="formaty-h" class="section-title">Які свята беремо під ключ</h2>
+      <div class="formaty__grid">
+        <article class="formaty__main">
+          <h3 class="formaty__wedding"><FutureLink note={SOON}>Весілля</FutureLink></h3>
+          <p class="formaty__intro muted">Беремо на себе все свято або ту частину, яку не хочете тягнути самі.</p>
+          <ul class="formaty__parts">
+            <li><h4>Концепція</h4><p class="muted">Ідея, стиль і настрій дня під вашу пару.</p></li>
+            <li><h4>Локація</h4><p class="muted">Підбір місця під кількість гостей, формат і бюджет.</p></li>
+            <li><h4>Команда підрядників</h4><p class="muted">Ведучий, фотограф, відеограф, музиканти, декор.</p></li>
+            <li><h4>Координація</h4><p class="muted">Ведемо підготовку і сам день, щоб ви були гостями на власному святі.</p></li>
+          </ul>
+        </article>
+        <ul class="formaty__other">
+          <li>
+            <h3><FutureLink note={SOON}>Корпоративи</FutureLink></h3>
+            <p class="muted">Корпоратив під ключ або лише ведучий і підрядники під формат компанії.</p>
+          </li>
+          <li>
+            <h3><FutureLink note={SOON}>Дитячі свята</FutureLink></h3>
+            <p class="muted">Дитяче свято під ключ або ведучий, якого підберемо під вік дітей.</p>
+          </li>
+          <li>
+            <h3><FutureLink note={SOON}>Дні народження та ювілеї</FutureLink></h3>
+            <p class="muted">Ведучий на день народження чи ювілей або весь вечір під ключ.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="yak-pratsiuiemo" rec="R-101" class="field field--noon how" data-tone="day" aria-labelledby="how-h">
+    <div class="container how__grid">
+      <div class="how__head">
+        <h2 id="how-h" class="section-title">Від першого дзвінка до свята</h2>
+        <p class="muted">Два шляхи до одного свята. Обидва починаються з дзвінка.</p>
+        <div class="tabs" role="tablist" aria-label="Як замовити" hidden>
+          <button class="tabs__tab" role="tab" id="tab-full" aria-controls="panel-full" aria-selected="true" type="button">Все під ключ</button>
+          <button class="tabs__tab" role="tab" id="tab-one" aria-controls="panel-one" aria-selected="false" tabindex="-1" type="button">Лише підрядник</button>
+        </div>
+        <div class="how__start">
+          <p class="how__start-label">Почати можна з одного дзвінка</p>
+          <a class="how__phone" href={contacts.phoneHref} data-rec="R-103">{contacts.phoneText}</a>
+          <p class="muted">На дзвінку говоримо про мету, бюджет, формат, місце і сценарій. Після нього ви знаєте, з чого почнемо і що буде далі.</p>
+        </div>
+      </div>
+
+      <div class="how__panels">
+        <div class="how__panel" id="panel-full" role="tabpanel" aria-labelledby="tab-full">
+          <h3 class="how__panel-title">Все під ключ</h3>
+          <ol class="steps">
+            <li><h4>Перший дзвінок</h4><p class="muted">Говоримо про мету, бюджет, формат, місце і сценарій свята.</p></li>
+            <li><h4>Концепція і локація</h4><p class="muted">Пропонуємо ідею свята і місце під вашу кількість гостей.</p></li>
+            <li><h4>Команда</h4><p class="muted">Збираємо підрядників: ведучого, фотографа, відеографа, музику, декор.</p></li>
+            <li><h4>Координація</h4><p class="muted">Ведемо підготовку і день свята до останнього танцю.</p></li>
+          </ol>
+          <a class="btn btn--call" href={contacts.phoneHref} data-rec="R-103"><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+        </div>
+        <div class="how__panel" id="panel-one" role="tabpanel" aria-labelledby="tab-one">
+          <h3 class="how__panel-title">Лише підрядник</h3>
+          <ol class="steps">
+            <li><h4>Перший дзвінок</h4><p class="muted">Називаєте дату, місто, кого шукаєте і орієнтовний бюджет.</p></li>
+            <li><h4>Підбір</h4><p class="muted">Пропонуємо ведучого, фотографа чи відеографа з тих, з ким працюємо.</p></li>
+            <li><h4>Домовленість</h4><p class="muted">Узгоджуємо деталі та ціну. Ви говорите з нами, а не шукаєте самі.</p></li>
+          </ol>
+          <a class="btn btn--call" href={contacts.phoneHref} data-rec="R-103"><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="pidriadnyky" rec="R-105" class="field field--copper prices" data-tone="day" aria-labelledby="prices-h">
+    <div class="container">
+      <div class="prices__head">
+        <h2 id="prices-h" class="section-title">Перевірені підрядники і ціни</h2>
+        <p>Потрібен лише ведучий чи фотограф? Підберемо з тих, з ким працюємо, під вашу дату.</p>
+      </div>
+      <ul class="prices__list">
+        {prices.map((p) => (
+          <li class="prices__row">
+            <h3 class="prices__cat"><FutureLink note={SOON}>{p.cat}</FutureLink></h3>
+            <p class="prices__value"><span class="prices__num">{p.price}</span>{NBSP}<span class="prices__unit">{p.unit}</span></p>
+            <p class="prices__note">{p.note}</p>
+          </li>
+        ))}
+        <li class="prices__row prices__row--ask">
+          <h3 class="prices__cat">
+            {pricesOnRequest.map((c, i) => (
+              <><span style="white-space:nowrap"><FutureLink note={SOON}>{c}</FutureLink>{i < pricesOnRequest.length - 1 && ","}</span>{i < pricesOnRequest.length - 1 && " "}</>
+            ))}
+          </h3>
+          <p class="prices__value prices__value--ask">ціну уточнимо</p>
+        </li>
+      </ul>
+      <div class="prices__foot">
+        <p class="prices__caption">Ціни — орієнтир, 2026. Точну вартість назвемо після розмови про вашу дату.</p>
+        <a class="btn btn--call" href={contacts.phoneHref} data-rec="R-103,R-105"><Icon name="phone" size={18} /><span>Підберемо під вашу дату</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="video" rec="R-107,G-R004" class="field field--dusk video" data-tone="night" aria-labelledby="video-h">
+    <div class="container video__grid">
+      <div class="video__copy">
+        <h2 id="video-h" class="section-title">Як ми проводимо свята</h2>
+        <p class="muted">Замість обіцянок — записи свят, які ми вели. Подивіться, як працює ведучий, ще до першого дзвінка.</p>
+        <div class="video__links">
+          <a class="btn btn--ghost" href={contacts.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={20} /><span>{contacts.instagramHandle}</span></a>
+        </div>
+      </div>
+      <a class="channel" href={contacts.youtube} rel="noopener" target="_blank">
+        <span class="channel__num">310</span>
+        <span class="channel__what">відео на нашому YouTube-каналі</span>
+        <span class="channel__since muted">Канал відкрито в лютому 2014 року</span>
+        <span class="channel__go"><Icon name="youtube" size={22} /><span>Дивитися записи свят</span></span>
+      </a>
+    </div>
+  </Section>
+
+  <Section id="pytannia" rec="R-108" class="field field--night faq" data-tone="night" aria-labelledby="faq-h">
+    <div class="container faq__grid">
+      <div class="faq__head">
+        <h2 id="faq-h" class="section-title">Питання перед дзвінком</h2>
+        <p class="muted">Не знайшли відповіді? Запитайте телефоном, це швидше.</p>
+      </div>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details class="faq__item">
+            <summary><h3>{f.q}</h3><span class="faq__plus"><Icon name="plus" size={22} /></span></summary>
+            <div class="faq__answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakty" rec="R-103" class="field field--night contacts" data-tone="night" aria-labelledby="contacts-h">
+    <div class="container contacts__grid">
+      <h2 id="contacts-h" class="contacts__title">Контакти</h2>
+      <a class="contacts__phone" href={contacts.phoneHref}>{contacts.phoneText}</a>
+      <p class="contacts__closing">Від першого дзвінка до останнього танцю.</p>
+      <ul class="contacts__list">
+        <li><a class="with-icon" href={contacts.emailHref}><Icon name="mail" size={20} /><span>{contacts.email}</span></a></li>
+        <li><a class="with-icon" href={contacts.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={20} /><span>Instagram {contacts.instagramHandle}</span></a></li>
+        <li class="with-icon"><Icon name="pin" size={20} /><span><span class="muted">Адреса:</span> {contacts.address}</span></li>
+      </ul>
+      <div class="contacts__prep">
+        <h3>Що підготувати до дзвінка</h3>
+        <ul>
+          <li>дату свята</li>
+          <li>місто</li>
+          <li>кількість гостей</li>
+          <li>орієнтовний бюджет</li>
+        </ul>
+        <a class="btn btn--call" href={contacts.phoneHref}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+      </div>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+
+  <div class="callbar" data-rec="R-106" slot="footer">
+    <a class="btn btn--call" href={contacts.phoneHref}><Icon name="phone" size={18} /><span>Подзвонити</span></a>
+    <a class="btn btn--ghost" href={contacts.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={18} /><span class="callbar__label">Instagram</span></a>
+  </div>
+
+  <script src="../scripts/page.ts"></script>
+</Base>

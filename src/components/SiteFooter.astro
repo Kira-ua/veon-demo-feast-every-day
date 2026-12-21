@@ -1,0 +1,53 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, nav, SOON } from "../data/site";
+---
+<footer class="site-footer field--night" data-tone="night" data-rec="R-104,R-110">
+  <div class="container">
+    <div class="site-footer__grid">
+      <nav class="site-footer__col" aria-labelledby="f-nav">
+        <p id="f-nav" class="site-footer__title">Навігація</p>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <p class="site-footer__title">Розділи</p>
+        <ul>
+          <li><FutureLink note={SOON}>Про нас</FutureLink></li>
+          <li><FutureLink note={SOON}>Блог</FutureLink></li>
+          <li><FutureLink note={SOON}>Магазин</FutureLink></li>
+          <li class="site-footer__partners"><span>Для підрядників:</span> <FutureLink note={SOON}>реєстрація в каталозі</FutureLink></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__title">Контакти</p>
+        <ul>
+          <li><a href={contacts.phoneHref} class="site-footer__strong">{contacts.phoneText}</a></li>
+          <li><a href={contacts.emailHref}>{contacts.email}</a></li>
+          <li><span>{contacts.address}</span></li>
+          <li>
+            <a href={contacts.instagram} rel="noopener" target="_blank" class="with-icon">
+              <Icon name="instagram" size={18} /><span>Instagram {contacts.instagramHandle}</span>
+            </a>
+          </li>
+          <li>
+            <a href={contacts.youtube} rel="noopener" target="_blank" class="with-icon">
+              <Icon name="youtube" size={18} /><span>YouTube: записи свят</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>© 2026 Feast Every Day. Працюємо з 2014 року.</p>
+      <p class="site-footer__policies">
+        <FutureLink note={SOON}>Політика конфіденційності</FutureLink>
+        <FutureLink note={SOON}>Правила</FutureLink>
+        <FutureLink note={SOON}>Повернення</FutureLink>
+      </p>
+    </div>
+  </div>
+</footer>
